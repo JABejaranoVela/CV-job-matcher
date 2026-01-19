@@ -1,0 +1,35 @@
+# --- Python bytecode / caches ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Virtual environments ---
+.venv/
+venv/
+ENV/
+env/
+
+# --- Packaging / build artifacts ---
+*.egg-info/
+dist/
+build/
+
+# --- Test / coverage artifacts ---
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Streamlit ---
+# Versiona config 
+.streamlit/secrets.toml
+
+# --- Data folders ---
+data/uploads/*
+data/cache/*
+!data/uploads/.gitkeep
+!data/cache/.gitkeep
+
+# --- Editors / OS ---
+.vscode/
+.DS_Store
+Thumbs.db

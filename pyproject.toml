@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cv-job-matcher"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+  "streamlit",
+  "pymupdf",
+  "pandas"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
