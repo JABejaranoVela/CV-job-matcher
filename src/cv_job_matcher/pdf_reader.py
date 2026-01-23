@@ -10,13 +10,22 @@ def _normalize_text(text: str) -> str:
     return text.strip()
 
 
-def extract_text_from_pdf_bytes(pdf_bytes: bytes, *, sort: bool = True) -> str:
+def extract_pages_from_pdf_bytes(pdf_bytes: bytes, *, sort: bool = True) -> list[str]:
     """
-    Extrae texto plano de un PDF en memoria.
-    sort=True puede ayudar a un orden de lectura más natural en algunos PDFs.
+    Devuelve una lista con el texto de cada página (ya normalizado).
+    Esto permite devolver evidencia con nº de página.
     """
     doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
-    parts: list[str] = []
+    pages: list[str] = []
     for page in doc:
-        parts.append(page.get_text("text", sort=sort))
-    return _normalize_text("\n".join(parts))
+        page_text = page.get_text("text", sort=sort)
+        pages.append(_normalize_text(page_text))
+    return pages
+
+
+def extract_text_from_pdf_bytes(pdf_bytes: bytes, *, sort: bool = True) -> str:
+    """
+    Devuelve el texto completo del PDF (concatenando páginas).
+    """
+    pages = extract_pages_from_pdf_bytes(pdf_bytes, sort=sort)
+    return _normalize_text("\n\n".join(pages))

@@ -1,0 +1,48 @@
+{"label":"SKILL","id":"C#","pattern":[{"LOWER":{"IN":["c#","csharp"]}}]}
+{"label":"SKILL","id":"C#","pattern":[{"LOWER":"c"},{"ORTH":"#"}]}
+
+{"label":"SKILL","id":"C++","pattern":[{"LOWER":{"IN":["c++","cpp"]}}]}
+{"label":"SKILL","id":"C++","pattern":[{"LOWER":"c"},{"ORTH":"+"},{"ORTH":"+"}]}
+
+{"label":"SKILL","id":".NET","pattern":[{"ORTH":".NET"}]}
+{"label":"SKILL","id":".NET","pattern":[{"LOWER":"dotnet"}]}
+{"label":"SKILL","id":".NET","pattern":[{"LOWER":"dot"},{"LOWER":"net"}]}
+
+{"label":"SKILL","id":"ASP.NET Core","pattern":"ASP.NET Core"}
+{"label":"SKILL","id":"ASP.NET Core","pattern":[{"LOWER":"asp.net"},{"LOWER":"core"}]}
+{"label":"SKILL","id":"ASP.NET Core","pattern":[{"LOWER":"asp"},{"ORTH":"."},{"LOWER":"net"},{"LOWER":"core"}]}
+
+{"label":"SKILL","id":"Node.js","pattern":[{"LOWER":{"IN":["nodejs","node.js"]}}]}
+{"label":"SKILL","id":"Node.js","pattern":[{"LOWER":"node"},{"LOWER":"js"}]}
+{"label":"SKILL","id":"Node.js","pattern":[{"LOWER":"node"},{"ORTH":"."},{"LOWER":"js"}]}
+
+{"label":"SKILL","id":"React","pattern":[{"LOWER":{"IN":["reactjs","react.js"]}}]}
+{"label":"SKILL","id":"React","pattern":[{"LOWER":"react"},{"LOWER":"js"}]}
+
+{"label":"SKILL","id":"Vue","pattern":[{"LOWER":{"IN":["vuejs","vue.js"]}}]}
+{"label":"SKILL","id":"Vue","pattern":[{"LOWER":"vue"},{"LOWER":"js"}]}
+
+{"label":"SKILL","id":"Next.js","pattern":[{"LOWER":{"IN":["nextjs","next.js"]}}]}
+{"label":"SKILL","id":"Next.js","pattern":[{"LOWER":"next"},{"LOWER":"js"}]}
+
+{"label":"SKILL","id":"NestJS","pattern":[{"LOWER":{"IN":["nestjs","nest.js"]}}]}
+{"label":"SKILL","id":"NestJS","pattern":[{"LOWER":"nest"},{"LOWER":"js"}]}
+
+{"label":"SKILL","id":"Docker Compose","pattern":[{"LOWER":"docker"},{"ORTH":{"IN":["-","–","—"]},"OP":"?"},{"LOWER":"compose"}]}
+{"label":"SKILL","id":"Docker Compose","pattern":"docker-compose"}
+
+{"label":"SKILL","id":"GitHub","pattern":[{"LOWER":"git"},{"LOWER":"hub"}]}
+{"label":"SKILL","id":"GitLab","pattern":[{"LOWER":"git"},{"LOWER":"lab"}]}
+
+{"label":"SKILL","id":"Kubernetes","pattern":[{"LOWER":"k8s"}]}
+
+{"label":"SKILL","id":"AWS","pattern":[{"ORTH":"AWS"}]}
+{"label":"SKILL","id":"AWS","pattern":[{"LOWER":"amazon"},{"LOWER":"web"},{"LOWER":"services"}]}
+{"label":"SKILL","id":"AWS","pattern":"Amazon Web Services"}
+
+{"label":"SKILL","id":"Microsoft Azure","pattern":[{"LOWER":"microsoft"},{"LOWER":"azure"}]}
+{"label":"SKILL","id":"Microsoft Azure","pattern":[{"ORTH":"Azure"}]}
+
+{"label":"SKILL","id":"Google Cloud Platform","pattern":[{"ORTH":"GCP"}]}
+{"label":"SKILL","id":"Google Cloud Platform","pattern":[{"LOWER":"google"},{"LOWER":"cloud"},{"LOWER":"platform"}]}
+{"label":"SKILL","id":"Google Cloud Platform","pattern":[{"LOWER":"google"},{"LOWER":"cloud"}]}

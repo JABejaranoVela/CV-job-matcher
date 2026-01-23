@@ -1,0 +1,396 @@
+# ============================================================
+# SKILLS / TECNOLOGIAS (canonicas + alias)
+# Formato: CANONICA|alias1|alias2|alias3
+# - La primera es la forma "canónica" (la que usarás para comparar)
+# - El resto son variantes frecuentes en CVs/ofertas
+# ============================================================
+
+# ----------------------------
+# Lenguajes
+# ----------------------------
+Python|Py
+Java
+JavaScript|Java Script|ECMAScript
+TypeScript|Type Script
+C|ANSI C
+C++|CPP
+C#|CSharp|C Sharp
+Go|Golang
+Rust
+PHP
+Ruby
+Kotlin
+Swift
+Dart
+Scala
+R
+MATLAB
+Bash|Shell Script
+PowerShell|pwsh
+SQL|Structured Query Language
+HTML|HTML5
+CSS|CSS3
+Sass|SCSS
+Less
+Markdown
+ABAP|Abap
+
+# ----------------------------
+# Frontend (Frameworks/Librerias)
+# ----------------------------
+React|ReactJS|React.js
+Next.js|Nextjs|Next JS|NextJS
+Angular|Angular 2+|AngularJS
+Vue|VueJS|Vue.js
+Nuxt|NuxtJS|Nuxt.js
+Svelte|Svelte.js
+SvelteKit
+SolidJS|Solid.js
+jQuery
+Redux
+MobX
+RxJS
+Webpack
+Vite
+Rollup
+Parcel
+Babel
+Tailwind CSS|Tailwind
+Bootstrap
+Material UI|MUI
+Ant Design|AntD
+Chakra UI
+Vuetify
+PrimeNG
+Storybook
+Three.js|ThreeJS
+D3.js|D3
+
+# ----------------------------
+# Backend (Frameworks)
+# ----------------------------
+Node.js|NodeJS|Node.js|Node JS
+Express|Express.js
+NestJS|Nest.js
+Fastify
+Koa|Koa.js
+Django
+Flask
+FastAPI|Fast API
+Spring Boot|SpringBoot
+Spring|Spring Framework
+Quarkus
+Micronaut
+Jakarta EE|Java EE
+Hibernate
+Laravel
+Symfony
+CakePHP
+Ruby on Rails|Rails
+ASP.NET Core|ASP.NET|.NET Core|DotNet Core
+.NET|DotNet|dotnet|.Net|Dot Net
+Gin (Go)|Gin-Gonic
+Echo (Go)|LabStack Echo
+Fiber (Go)|GoFiber
+Phoenix (Elixir)
+GraphQL|Graph QL
+Apollo GraphQL|Apollo
+gRPC|GRPC
+REST|REST API|RESTful
+SOAP
+
+# ----------------------------
+# APIs / Integracion
+# ----------------------------
+OpenAPI|Swagger|Swagger/OpenAPI
+Postman
+Insomnia
+WebSockets|WebSocket
+Kafka|Apache Kafka
+RabbitMQ
+NATS
+ActiveMQ
+MQTT
+ETL
+ELT
+
+# ----------------------------
+# Bases de datos (Relacionales)
+# ----------------------------
+PostgreSQL|Postgres|PostgresSQL
+MySQL
+MariaDB
+SQLite
+Microsoft SQL Server|SQL Server|MSSQL
+Oracle Database|Oracle DB
+IBM Db2|DB2
+
+# ----------------------------
+# Bases de datos (NoSQL / Search)
+# ----------------------------
+MongoDB
+Redis
+Elasticsearch|ElasticSearch|ELK Stack
+OpenSearch
+Cassandra
+DynamoDB|Amazon DynamoDB
+CouchDB
+Couchbase
+Neo4j
+Firebase Firestore|Firestore
+Bigtable
+InfluxDB
+TimescaleDB|Timescale
+ClickHouse
+
+# ----------------------------
+# Cloud (proveedores y servicios)
+# ----------------------------
+AWS|Amazon Web Services|Amazon AWS
+Amazon EC2|EC2
+Amazon S3|S3
+Amazon RDS|RDS
+Amazon Lambda|AWS Lambda|Lambda
+Amazon ECS|ECS
+Amazon EKS|EKS
+Amazon CloudWatch|CloudWatch
+Amazon IAM|IAM
+Amazon VPC|VPC
+
+Microsoft Azure|Azure
+Azure Functions
+Azure App Service
+Azure DevOps
+Azure Storage
+Azure SQL Database|Azure SQL
+Azure Kubernetes Service|AKS
+Azure Active Directory|Azure AD|Entra ID
+
+Google Cloud Platform|GCP|Google Cloud
+Google Compute Engine|GCE
+Google Cloud Storage|GCS
+Google Kubernetes Engine|GKE
+BigQuery
+Cloud Functions (GCP)|GCP Functions
+
+Firebase
+Cloudflare
+Vercel
+Netlify
+DigitalOcean
+Heroku
+
+# ----------------------------
+# Contenedores / Orquestacion / IaC
+# ----------------------------
+Docker|Docker Engine
+Docker Compose|Docker-Compose|docker-compose
+Kubernetes|K8s
+Helm|Helm Charts
+Kustomize
+Terraform
+Pulumi
+Ansible
+Chef
+Puppet
+Vagrant
+Packer
+
+# ----------------------------
+# CI/CD
+# ----------------------------
+Git|Git SCM
+GitHub|Github
+GitHub Actions|GitHub Actions
+GitLab|Gitlab
+GitLab CI|Gitlab CI/CD
+Bitbucket
+Jenkins
+CircleCI
+Travis CI
+Azure Pipelines
+Argo CD|ArgoCD
+Tekton
+TeamCity
+
+# ----------------------------
+# Versionado / Repos / Artefactos
+# ----------------------------
+Git Flow|Gitflow
+SemVer|Semantic Versioning
+Nexus Repository|Sonatype Nexus|Nexus
+JFrog Artifactory|Artifactory
+
+# ----------------------------
+# Sistemas / Servidores / Redes
+# ----------------------------
+Linux
+Ubuntu
+Debian
+Fedora
+CentOS
+RHEL|Red Hat Enterprise Linux
+Windows
+macOS|Mac OS
+
+Nginx|NGINX
+Apache HTTP Server|Apache
+Tomcat
+Traefik
+
+DNS
+HTTP
+HTTPS
+TLS|SSL
+CDN
+Load Balancing|Load Balancer
+Reverse Proxy
+
+# ----------------------------
+# Observabilidad / Logging / Monitoring
+# ----------------------------
+Prometheus
+Grafana
+Loki
+ELK Stack|Elastic Stack|Elasticsearch Logstash Kibana
+Logstash
+Kibana
+OpenTelemetry|Open Telemetry
+Jaeger
+Zipkin
+Sentry
+Datadog
+
+# ----------------------------
+# Seguridad / Auth / Criptografia
+# ----------------------------
+OAuth 2.0|OAuth2
+OpenID Connect|OIDC
+JWT|JSON Web Token
+SAML
+LDAP
+RBAC
+OWASP
+CORS
+CSRF
+XSS
+Encryption|Cryptography|Criptografía
+Hashing|Hash
+
+# ----------------------------
+# Testing / Calidad
+# ----------------------------
+Pytest
+unittest
+Jest
+Mocha
+Chai
+Vitest
+Cypress
+Playwright
+Selenium
+JUnit
+TestNG
+Mockito
+Spring Test
+PHPUnit
+Rspec|RSpec
+TDD
+BDD
+SonarQube
+
+# ----------------------------
+# Build tools / Package managers
+# ----------------------------
+Maven|Apache Maven
+Gradle
+npm
+Yarn
+pnpm
+pip
+Poetry
+Conda|Anaconda
+pipenv
+Composer (PHP)|Composer
+Bundler (Ruby)|Bundler
+Cargo (Rust)|Cargo
+Go Modules|Go mod
+NuGet
+
+# ----------------------------
+# Data / ML / AI (comun en CVs)
+# ----------------------------
+Pandas
+NumPy|Numpy
+SciPy
+scikit-learn|sklearn|Scikit Learn
+TensorFlow
+Keras
+PyTorch
+XGBoost
+LightGBM
+CatBoost
+OpenCV
+NLTK
+spaCy|spacy
+Hugging Face|HuggingFace|Transformers
+Sentence Transformers|sentence-transformers
+LangChain
+RAG|Retrieval-Augmented Generation
+Vector Database|Vector DB
+
+# ----------------------------
+# Big Data / Streaming
+# ----------------------------
+Apache Spark|Spark
+Hadoop
+Hive
+Presto
+Trino
+Apache Flink|Flink
+Airflow|Apache Airflow
+dbt
+Databricks
+Kafka Connect|Connect
+Schema Registry
+
+# ----------------------------
+# Mobile
+# ----------------------------
+Android
+Android Studio
+Jetpack Compose
+iOS
+Xcode
+Flutter
+React Native|ReactNative
+SwiftUI
+Kotlin Multiplatform|KMP
+
+# ----------------------------
+# CMS / ERP / E-commerce (por si aplica)
+# ----------------------------
+WordPress
+Drupal
+Joomla
+Shopify
+Magento|Adobe Commerce
+WooCommerce
+Odoo|Odoo ERP
+
+# ----------------------------
+# Misc (herramientas frecuentes en CV)
+# ----------------------------
+VS Code|Visual Studio Code|VSC
+IntelliJ|IntelliJ IDEA
+PyCharm
+Eclipse
+PostgreSQL pgAdmin|pgAdmin
+DBeaver
+Jira
+Confluence
+Trello
+Slack
+Teams|Microsoft Teams
+Figma
+Docker Desktop
