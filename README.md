@@ -1,6 +1,6 @@
 # CV Job Matcher
 
-**Live demo:** *(add your Streamlit Cloud URL here once deployed)*
+**Live demo:** *https://jabejarano-cv-job-matcher.streamlit.app/*
 
 ## Description
 
