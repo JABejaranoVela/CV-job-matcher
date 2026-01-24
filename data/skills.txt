@@ -394,3 +394,7 @@ Slack
 Teams|Microsoft Teams
 Figma
 Docker Desktop
+
+Análisis de Algoritmos
+
+API REST

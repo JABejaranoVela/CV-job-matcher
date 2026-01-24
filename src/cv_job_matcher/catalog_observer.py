@@ -21,6 +21,16 @@ class ObservationRow:
     approved_canonical: str | None
 
 
+@dataclass(frozen=True)
+class ApprovalLogRow:
+    id: int
+    term: str
+    approved_as: str
+    approved_canonical: str | None
+    approved_at: str
+    pdf_hash: str | None
+
+
 def _utc_now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
@@ -53,14 +63,33 @@ def init_db(db_path: str | Path) -> None:
         )
         _migrate_observations_schema(conn)
 
+        # NUEVO: tabla de log de aprobaciones (auditoría)
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS approval_log (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                term TEXT NOT NULL,
+                approved_as TEXT NOT NULL,
+                approved_canonical TEXT,
+                approved_at TEXT NOT NULL,
+                pdf_hash TEXT
+            );
+            """
+        )
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_approval_log_time ON approval_log(approved_at);"
+        )
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_approval_log_term ON approval_log(term);"
+        )
+
 
 def _migrate_observations_schema(conn: sqlite3.Connection) -> None:
     """
-    Migra una tabla existente añadiendo columnas si faltan.
-    Útil si ya existía observations.db antes de añadir la funcionalidad de aprobación.
+    Añade columnas si faltan (para DBs antiguas).
     """
     cur = conn.execute("PRAGMA table_info(observations);")
-    cols = {row[1] for row in cur.fetchall()}  # row[1] = column name
+    cols = {row[1] for row in cur.fetchall()}
 
     if "approved" not in cols:
         conn.execute(
@@ -86,22 +115,19 @@ def upsert_observation(
     Inserta o actualiza un término observado.
     - incrementa count por increment_by
     - actualiza last_seen
-    - mantiene una lista de ejemplos (máximo max_examples)
-    Nota: no toca campos de aprobación.
+    - mantiene ejemplos
+    Nota: no toca los campos de aprobación.
     """
     db_path = Path(db_path)
     now = _utc_now_iso()
 
     term = term.strip()
-    if not term:
-        return
-
-    if increment_by <= 0:
+    if not term or increment_by <= 0:
         return
 
     with sqlite3.connect(db_path) as conn:
         cur = conn.execute(
-            "SELECT count, first_seen, examples_json FROM observations WHERE term = ?;",
+            "SELECT count, examples_json FROM observations WHERE term = ?;",
             (term,),
         )
         row = cur.fetchone()
@@ -122,7 +148,7 @@ def upsert_observation(
                 ),
             )
         else:
-            current_count, first_seen, examples_json = row
+            current_count, examples_json = row
             try:
                 existing_examples = json.loads(examples_json)
                 if not isinstance(existing_examples, list):
@@ -155,10 +181,13 @@ def approve_observation(
     *,
     approved_as: str,  # "canonical" o "alias"
     approved_canonical: str | None = None,
+    pdf_hash: str | None = None,
 ) -> None:
     """
-    Marca un término como aprobado, guardando metadatos.
-    Mantiene histórico (no borra registros).
+    Marca un término como aprobado en SQLite y registra el evento en approval_log.
+
+    Importante:
+    - Se hace en la MISMA conexión SQLite (misma transacción) para consistencia DB.
     """
     if approved_as not in {"canonical", "alias"}:
         raise ValueError("approved_as debe ser 'canonical' o 'alias'")
@@ -166,12 +195,23 @@ def approve_observation(
     db_path = Path(db_path)
     init_db(db_path)
 
-    now = _utc_now_iso()
     term = term.strip()
     if not term:
         raise ValueError("term vacío")
 
+    now = _utc_now_iso()
+
     with sqlite3.connect(db_path) as conn:
+        # Robustez: si por cualquier motivo no existiese el término, lo insertamos “vacío”
+        conn.execute(
+            """
+            INSERT OR IGNORE INTO observations(term, count, first_seen, last_seen, examples_json, approved)
+            VALUES(?, 0, ?, ?, '[]', 0);
+            """,
+            (term, now, now),
+        )
+
+        # 1) Marcar aprobado en observations
         conn.execute(
             """
             UPDATE observations
@@ -184,6 +224,15 @@ def approve_observation(
             (now, approved_as, approved_canonical, term),
         )
 
+        # 2) NUEVO: escribir en approval_log
+        conn.execute(
+            """
+            INSERT INTO approval_log(term, approved_as, approved_canonical, approved_at, pdf_hash)
+            VALUES(?, ?, ?, ?, ?);
+            """,
+            (term, approved_as, approved_canonical, now, pdf_hash),
+        )
+
 
 def list_observations(
     db_path: str | Path,
@@ -194,7 +243,7 @@ def list_observations(
 ) -> list[ObservationRow]:
     """
     Devuelve términos observados ordenados por count DESC.
-    Por defecto solo pendientes (approved=0). Si include_approved=True, devuelve todos.
+    Por defecto solo pendientes. Si include_approved=True, incluye aprobados.
     """
     db_path = Path(db_path)
     if not db_path.exists():
@@ -250,13 +299,46 @@ def list_observations(
         return out
 
 
+def list_approval_log(
+    db_path: str | Path,
+    *,
+    limit: int = 200,
+) -> list[ApprovalLogRow]:
+    """
+    NUEVO: devuelve el histórico de aprobaciones (últimas N filas).
+    """
+    db_path = Path(db_path)
+    if not db_path.exists():
+        return []
+
+    init_db(db_path)
+
+    with sqlite3.connect(db_path) as conn:
+        cur = conn.execute(
+            """
+            SELECT id, term, approved_as, approved_canonical, approved_at, pdf_hash
+            FROM approval_log
+            ORDER BY id DESC
+            LIMIT ?;
+            """,
+            (limit,),
+        )
+        return [
+            ApprovalLogRow(
+                id=int(r[0]),
+                term=str(r[1]),
+                approved_as=str(r[2]),
+                approved_canonical=str(r[3]) if r[3] else None,
+                approved_at=str(r[4]),
+                pdf_hash=str(r[5]) if r[5] else None,
+            )
+            for r in cur.fetchall()
+        ]
+
+
 # ----------------------------
 # Extracción de candidatos (heurística)
 # ----------------------------
-
-_TECH_TOKEN_RE = re.compile(
-    r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9][A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9.#\+\-_]{1,}"
-)
 
 _CAND_PHRASE_RE = re.compile(
     r"(?<!\w)"
@@ -304,12 +386,9 @@ _STOP_TERMS = {
 
 def build_known_terms_set(lexicon) -> set[str]:
     """
-    Construye un set en minúsculas con:
-      - canonicals
-      - todas las variantes/alias
-    Para filtrar candidatos ya conocidos.
+    Construye un set en minúsculas con canonicals + alias para filtrar candidatos ya conocidos.
     """
-    known = set()
+    known: set[str] = set()
     for c, variants in lexicon.variants_by_canonical.items():
         known.add(c.strip().lower())
         for v in variants:
@@ -337,10 +416,8 @@ def extract_candidate_terms(text: str, *, known_terms_lower: set[str]) -> list[s
 
         if low in known_terms_lower:
             continue
-
         if len(phrase) < 3:
             continue
-
         if low in _STOP_TERMS:
             continue
 
@@ -362,9 +439,6 @@ def extract_candidate_terms(text: str, *, known_terms_lower: set[str]) -> list[s
 def _merge_examples(
     existing: list[str], new: Sequence[str], *, max_examples: int
 ) -> list[str]:
-    """
-    Combina ejemplos sin duplicar (case-insensitive), limita a max_examples.
-    """
     out = list(existing)
     seen = {e.strip().lower() for e in out if isinstance(e, str)}
 
@@ -392,10 +466,10 @@ def record_unknown_terms_from_pages(
     max_terms_per_page: int = 50,
 ) -> None:
     """
-    Recorre páginas y registra términos candidatos desconocidos en SQLite.
+    Registra términos candidatos desconocidos en SQLite.
 
-    Cambio clave:
-    - En vez de sumar +1 por ejecución, suma por número de apariciones del término en el texto.
+    Importante:
+    - incrementa count por número de apariciones del término en el texto (no +1 fijo).
     """
     init_db(db_path)
 
@@ -415,7 +489,7 @@ def record_unknown_terms_from_pages(
         candidates = candidates[:max_terms_per_page]
 
         for term in candidates:
-            # Evitar basura típica: términos puramente numéricos (teléfonos/IDs)
+            # filtro básico: evita números puros
             if term.replace(" ", "").isdigit():
                 continue
 
@@ -439,18 +513,11 @@ def record_unknown_terms_from_pages(
 
     for term, inc in term_counts.items():
         upsert_observation(
-            db_path,
-            term,
-            term_examples.get(term, []),
-            max_examples=5,
-            increment_by=inc,
+            db_path, term, term_examples.get(term, []), max_examples=5, increment_by=inc
         )
 
 
 def _extract_examples_for_term(text: str, term: str, *, max_examples: int) -> list[str]:
-    """
-    Ejemplos simples: buscamos líneas donde aparezca term.
-    """
     out: list[str] = []
     term_low = term.lower()
 
